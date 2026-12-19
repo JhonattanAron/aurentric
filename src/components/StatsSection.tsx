@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { STATS_DATA } from '../data/content';
 import { motion } from 'framer-motion';

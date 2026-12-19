@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Menu, X, ArrowRight, Sparkles, Layers } from 'lucide-react';
 

@@ -1,9 +1,14 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Send, CheckCircle2, MessageSquare, Phone, Mail, User, Building, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export const ContactSection: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [website, setWebsite] = useState('');
   const [formData, setFormData] = useState({
     nombre: '',
     email: '',
@@ -13,14 +18,25 @@ export const ContactSection: React.FC = () => {
     mensaje: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    confetti({
-      particleCount: 90,
-      spread: 60,
-      origin: { y: 0.6 }
-    });
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, website }),
+      });
+      const result: { error?: string } = await response.json();
+      if (!response.ok) throw new Error(result.error || 'No pudimos enviar tu solicitud.');
+      setSubmitted(true);
+      confetti({ particleCount: 90, spread: 60, origin: { y: 0.6 } });
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'No pudimos enviar tu solicitud.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -117,6 +133,10 @@ export const ContactSection: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+                    <label htmlFor="contact-website">Deja este campo vacío</label>
+                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+                  </div>
                   <h3 className="text-xl font-bold text-[#1d1d1f] font-['Space_Grotesk'] mb-6 tracking-tight">
                     Solicitar Propuesta o Demostración
                   </h3>
@@ -211,11 +231,16 @@ export const ContactSection: React.FC = () => {
                     />
                   </div>
 
+                  {submitError && (
+                    <p role="alert" className="text-sm text-red-600">{submitError}</p>
+                  )}
+
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full font-semibold text-white bg-[#1d1d1f] hover:bg-black transition-all text-sm mt-4 shadow-sm"
                   >
-                    <span>Enviar Solicitud</span>
+                    <span>{submitting ? 'Enviando…' : 'Enviar Solicitud'}</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>

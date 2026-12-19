@@ -16,22 +16,11 @@
   }
 }
 
-/* Custom Apple Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #ffffff;
-}
-::-webkit-scrollbar-thumb {
-  background: #d2d2d7;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #86868b;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #ffffff; }
+::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #86868b; }
 
-/* Apple Liquid Glass for functional layer */
 .liquid-glass {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(20px) saturate(180%);
@@ -39,7 +28,6 @@
   border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-/* Apple Pro Minimalist Card */
 .apple-card {
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { PLATFORMS_DATA } from '../data/content';
 import { ArrowUpRight, CheckCircle2, TrendingUp, Sparkles } from 'lucide-react';

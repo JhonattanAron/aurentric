@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { SERVICES_DATA } from '../data/content';
 import { MessageSquareCode, PhoneCall, Workflow, Cpu, CheckCircle2, ArrowRight } from 'lucide-react';

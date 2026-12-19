@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { MessageSquare, Phone, Check, ArrowRight, Play, Volume2, Bot, CornerDownLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
