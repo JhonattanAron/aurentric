@@ -69,57 +69,44 @@ export const PLATFORMS_DATA: PlatformItem[] = [
 
 export const SERVICES_DATA: ServiceItem[] = [
   {
-    id: "whatsapp-agents",
-    iconName: "MessageSquareCode",
-    title: "Agentes de IA para WhatsApp",
-    tagline: "Atención comercial, ventas y soporte 24/7 sin límites de personal.",
-    description: "Agentes autónomos entrenados con el ADN de tu negocio. No son simples chatbots con menús rígidos; comprenden el lenguaje natural, manejan objeciones, consultan stock en tu base de datos y cierran ventas.",
+    id: "venture-capital",
+    iconName: "Coins",
+    title: "Capital para validar y lanzar",
+    tagline: "Recursos alineados a hitos concretos del producto.",
+    description: "Invertimos en oportunidades seleccionadas para validar el mercado, desarrollar el producto inicial y preparar su lanzamiento.",
     highlights: [
-      "Respuestas contextuales en menos de 2 segundos",
-      "Conexión con CRM, ERP y bases de datos",
-      "Agendamiento automático de reuniones y citas",
-      "Derivación inteligente a agentes humanos cuando se requiera"
+      "Evaluación por etapa y potencial de mercado",
+      "Capital vinculado a un plan de trabajo",
+      "Hitos y objetivos acordados con el equipo fundador",
+      "Términos definidos individualmente para cada startup"
     ],
-    badge: "Alta Demanda"
+    badge: "Inversión selectiva"
   },
   {
-    id: "voice-agents",
-    iconName: "PhoneCall",
-    title: "Agentes Telefónicos con IA (Voice Bots)",
-    tagline: "Llamadas de voz ultra-realistas con latencia imperceptible.",
-    description: "Automatiza tus llamadas salientes (campañas de cobranza, confirmación de pedidos, cualificación de leads) y entrantes (atención a clientes y soporte de primer nivel) con voces humanas hiperrealistas.",
+    id: "product-engineering",
+    iconName: "Code2",
+    title: "Equipo de producto e ingeniería",
+    tagline: "De la idea al producto digital que llega a usuarios.",
+    description: "Sumamos estrategia, diseño y desarrollo para construir plataformas, aplicaciones e infraestructura tecnológica con una ruta clara hacia el mercado.",
     highlights: [
-      "Latencia ultra baja (< 600ms) para conversaciones naturales",
-      "Manejo de interrupciones y comprensión de acentos locales",
-      "Marcado saliente masivo y cualificación simultánea de miles de llamadas",
-      "Resumen automático y transcripción inmediata tras cada llamada"
+      "Definición de producto y experiencia de usuario",
+      "Desarrollo de MVP y plataformas escalables",
+      "Arquitectura, integraciones y datos",
+      "IA aplicada al producto cuando aporta valor"
     ],
-    badge: "Voz de Nueva Generación"
+    badge: "Construcción conjunta"
   },
   {
-    id: "business-automation",
-    iconName: "Workflow",
-    title: "Automatización Integral de Flujos",
-    tagline: "Elimina tareas manuales repetitivas y conecta todos tus programas.",
-    description: "Diseñamos tuberías de automatización avanzadas conectando tus herramientas comerciales, pasarelas de pago, correos, hojas de cálculo y sistemas heredados con IA.",
+    id: "venture-partnership",
+    iconName: "Handshake",
+    title: "Acompañamiento como socios",
+    tagline: "Implicación activa desde la validación hasta el crecimiento.",
+    description: "Trabajamos junto a fundadores en estrategia, operaciones y preparación para crecer, con responsabilidades y participación claramente acordadas.",
     highlights: [
-      "Extracción inteligente de datos de facturas, PDFs y contratos",
-      "Sincronización bidireccional entre múltiples plataformas",
-      "Disparadores y alertas automáticas ante eventos de negocio",
-      "Monitoreo de procesos y reducción de errores humanos a 0%"
-    ]
-  },
-  {
-    id: "custom-software",
-    iconName: "Cpu",
-    title: "Desarrollo de Software & SaaS a Medida",
-    tagline: "De la arquitectura a la producción con tecnología de punta.",
-    description: "Construimos plataformas web escalables, arquitecturas cloud seguras y microservicios diseñados para soportar el crecimiento de tu empresa con estándares de clase mundial.",
-    highlights: [
-      "Desarrollo frontend y backend de alto rendimiento",
-      "Modelos de IA propios (Fine-tuning y RAG sobre tus datos)",
-      "Infraestructura cloud resiliente y segura",
-      "Despliegues continuos y soporte técnico de ingeniería"
+      "Validación de problema y oportunidad de mercado",
+      "Planeación de producto y hoja de ruta",
+      "Preparación para lanzamiento y siguiente etapa",
+      "Acuerdos de participación por startup"
     ]
   }
 ];

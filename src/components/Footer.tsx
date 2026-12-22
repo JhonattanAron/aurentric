@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-[#6e6e73] text-xs leading-relaxed">
-              Plataforma matriz y laboratorio tecnológico de IA. Creamos software empresarial e impulsamos agentes autónomos de alta fidelidad.
+              Venture studio que impulsa startups con capital, tecnología y trabajo conjunto con sus equipos fundadores.
             </p>
             <div className="text-[11px] text-[#86868b]">
               © {new Date().getFullYear()} Aurentric Platforms Inc. Todos los derechos reservados.
@@ -61,36 +61,41 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 3: Servicios */}
+          {/* Column 3: Venture studio */}
           <div>
             <h4 className="text-xs font-semibold text-[#1d1d1f] uppercase tracking-wider mb-4">
-              Servicios de IA
+              Venture Studio
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <a href="#agentes" className="hover:text-[#1d1d1f] transition-colors">
-                  Agentes de IA para WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href="#agentes" className="hover:text-[#1d1d1f] transition-colors">
-                  Agentes Telefónicos (Voice Bots)
+                <a href="#venture-studio" className="hover:text-[#1d1d1f] transition-colors">
+                  Capital y tecnología
                 </a>
               </li>
               <li>
                 <a href="#servicios" className="hover:text-[#1d1d1f] transition-colors">
-                  Automatización de Flujos
+                  Qué aportamos
                 </a>
               </li>
               <li>
-                <a href="#servicios" className="hover:text-[#1d1d1f] transition-colors">
-                  Desarrollo de Software a Medida
+                <a href="#proceso" className="hover:text-[#1d1d1f] transition-colors">
+                  Proceso de co-creación
+                </a>
+              </li>
+              <li>
+                <a href="#contacto" className="hover:text-[#1d1d1f] transition-colors">
+                  Presentar una startup
+                </a>
+              </li>
+              <li className="pt-1">
+                <a href="/docs/accounts" className="text-[#86868b] hover:text-[#1d1d1f] transition-colors">
+                  Documentación para desarrolladores
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Red y Contacto */}
+          {/* Column 4: Contacto */}
           <div>
             <h4 className="text-xs font-semibold text-[#1d1d1f] uppercase tracking-wider mb-4">
               Contacto Directo
@@ -100,12 +105,8 @@ export const Footer: React.FC = () => {
                 <Mail className="w-3.5 h-3.5 text-[#0071e3]" />
                 <span className="text-[#1d1d1f] font-medium">contacto@aurentric.com</span>
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#34c759]" />
-                <span>Alta Disponibilidad SLA</span>
-              </li>
               <li className="text-[11px] text-[#86868b] pt-1">
-                Servicios distribuidos y monitorizados globalmente.
+                Cuéntanos sobre el equipo, la oportunidad y la etapa del proyecto.
               </li>
             </ul>
           </div>

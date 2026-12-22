@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Menu, X, ArrowRight, Sparkles, Layers } from 'lucide-react';
+import { Menu, X, ArrowRight, Layers, Rocket } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -36,12 +36,12 @@ export const Navbar: React.FC = () => {
               <Layers className="w-3.5 h-3.5 text-[#86868b]" />
               Plataformas
             </a>
-            <a href="#servicios" className="text-[13px] font-medium text-[#1d1d1f]/80 hover:text-[#0071e3] transition-colors">
-              Servicios IA
+            <a href="#venture-studio" className="text-[13px] font-medium text-[#1d1d1f]/80 hover:text-[#0071e3] transition-colors">
+              Venture Studio
             </a>
-            <a href="#agentes" className="text-[13px] font-medium text-[#1d1d1f]/80 hover:text-[#0071e3] transition-colors flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#0071e3]" />
-              Agentes WhatsApp & Voz
+            <a href="#proceso" className="text-[13px] font-medium text-[#1d1d1f]/80 hover:text-[#0071e3] transition-colors flex items-center gap-1.5">
+              <Rocket className="w-3.5 h-3.5 text-[#0071e3]" />
+              Cómo impulsamos
             </a>
             <a href="#contacto" className="text-[13px] font-medium text-[#1d1d1f]/80 hover:text-[#0071e3] transition-colors">
               Contacto
@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
               href="#contacto"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium text-white bg-[#1d1d1f] hover:bg-black transition-all duration-200 shadow-sm hover:shadow"
             >
-              <span>Agendar Demo</span>
+              <span>Presentar startup</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -83,18 +83,18 @@ export const Navbar: React.FC = () => {
             Plataformas
           </a>
           <a
-            href="#servicios"
+            href="#venture-studio"
             onClick={() => setMobileMenuOpen(false)}
             className="block px-3 py-2 rounded-lg text-sm font-medium text-[#1d1d1f] hover:bg-black/[0.03]"
           >
-            Servicios IA
+            Venture Studio
           </a>
           <a
-            href="#agentes"
+            href="#proceso"
             onClick={() => setMobileMenuOpen(false)}
             className="block px-3 py-2 rounded-lg text-sm font-medium text-[#1d1d1f] hover:bg-black/[0.03]"
           >
-            Agentes WhatsApp & Voz
+            Cómo impulsamos
           </a>
           <a
             href="#contacto"
@@ -109,7 +109,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-[#1d1d1f]"
             >
-              <span>Solicitar Demostración</span>
+              <span>Presentar startup</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>

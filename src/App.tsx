@@ -4,7 +4,8 @@ import { Hero } from './components/Hero';
 import { StatsSection } from './components/StatsSection';
 import { PlatformsSection } from './components/PlatformsSection';
 import { ServicesSection } from './components/ServicesSection';
-import { AgentsDeepDive } from './components/AgentsDeepDive';
+import { VentureStudioSection } from './components/VentureStudioSection';
+import { VentureProcessSection } from './components/VentureProcessSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
@@ -19,8 +20,9 @@ export const App: React.FC = () => {
         <Hero />
         <StatsSection />
         <PlatformsSection />
-        <AgentsDeepDive />
+        <VentureStudioSection />
         <ServicesSection />
+        <VentureProcessSection />
         <ContactSection />
       </main>
 

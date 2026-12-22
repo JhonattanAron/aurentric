@@ -1,256 +1,187 @@
-'use client';
+'use client'
 
-import React, { useState } from 'react';
-import { Send, CheckCircle2, MessageSquare, Phone, Mail, User, Building, Sparkles } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import React, { useState } from 'react'
+import { ArrowUpRight, Building2, CheckCircle2, Mail, Phone, Send, User } from 'lucide-react'
+import confetti from 'canvas-confetti'
+
+const initialForm = {
+  nombre: '',
+  email: '',
+  telefono: '',
+  empresa: '',
+  servicio: 'capital-tecnologia',
+  etapa: 'idea',
+  monto: '',
+  mensaje: '',
+}
 
 export const ContactSection: React.FC = () => {
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
-  const [website, setWebsite] = useState('');
-  const [formData, setFormData] = useState({
-    nombre: '',
-    email: '',
-    telefono: '',
-    empresa: '',
-    servicio: 'whatsapp-agent',
-    mensaje: ''
-  });
+  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [website, setWebsite] = useState('')
+  const [formData, setFormData] = useState(initialForm)
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setSubmitError('');
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault()
+    setSubmitting(true)
+    setSubmitError('')
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, website }),
-      });
-      const result: { error?: string } = await response.json();
-      if (!response.ok) throw new Error(result.error || 'No pudimos enviar tu solicitud.');
-      setSubmitted(true);
-      confetti({ particleCount: 90, spread: 60, origin: { y: 0.6 } });
+      })
+      const result: { error?: string } = await response.json()
+      if (!response.ok) throw new Error(result.error || 'No pudimos enviar tu propuesta.')
+      setSubmitted(true)
+      confetti({ particleCount: 90, spread: 60, origin: { y: 0.6 } })
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'No pudimos enviar tu solicitud.');
+      setSubmitError(error instanceof Error ? error.message : 'No pudimos enviar tu propuesta.')
     } finally {
-      setSubmitting(false);
+      setSubmitting(false)
     }
-  };
+  }
+
+  const updateField = (field: keyof typeof initialForm, value: string) => {
+    setFormData((current) => ({ ...current, [field]: value }))
+  }
 
   return (
-    <section id="contacto" className="py-24 relative bg-[#f5f5f7] border-t border-black/[0.05]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Left Info Column Apple */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.05] text-[#1d1d1f] text-xs font-semibold uppercase tracking-wider shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#0071e3]" />
-              Inicia tu Proyecto
+    <section id="contacto" className="border-t border-black/[0.05] bg-[#f5f5f7] py-24">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="space-y-6 lg:col-span-5">
+          <span className="inline-flex rounded-full border border-black/[0.05] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#1d1d1f]">
+            Proyectos y alianzas
+          </span>
+          <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-[1.1] tracking-tight text-[#1d1d1f] sm:text-5xl">
+            ¿Tienes una idea con potencial de startup?
+          </h2>
+          <p className="text-base leading-relaxed text-[#6e6e73]">
+            Cuéntanos qué quieres construir, quién está detrás y en qué etapa se encuentra. Si vemos encaje, exploraremos una alianza con capital y equipo tecnológico.
+          </p>
+
+          <div className="flex items-center gap-3 pt-2 text-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/[0.06] bg-white text-[#0071e3]">
+              <Mail className="h-4 w-4" />
             </div>
-            
-            <h2 className="text-3xl sm:text-5xl font-bold text-[#1d1d1f] tracking-tight font-['Space_Grotesk'] leading-[1.1]">
-              Construyamos el futuro de tu negocio con IA.
-            </h2>
-
-            <p className="text-[#6e6e73] text-base leading-relaxed">
-              Ya sea que necesites implementar agentes para WhatsApp, automatizar tus llamadas de cobranza o desarrollar una plataforma a la medida como <strong>Invox-AI</strong> o <strong>MicroSystem</strong>, estamos listos para colaborar.
-            </p>
-
-            <div className="space-y-4 pt-4">
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-10 h-10 rounded-xl bg-white border border-black/[0.06] flex items-center justify-center text-[#0071e3] shadow-xs">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="text-xs text-[#86868b] block">Correo Directo</span>
-                  <a href="mailto:contacto@aurentric.com" className="text-[#1d1d1f] font-medium hover:text-[#0071e3]">
-                    contacto@aurentric.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-10 h-10 rounded-xl bg-white border border-black/[0.06] flex items-center justify-center text-[#15803d] shadow-xs">
-                  <MessageSquare className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="text-xs text-[#86868b] block">WhatsApp Corporativo</span>
-                  <a href="https://wa.me/?text=Hola%20Aurentric,%20quiero%20información%20sobre%20sus%20servicios%20de%20IA" target="_blank" rel="noopener noreferrer" className="text-[#1d1d1f] font-medium hover:text-[#15803d]">
-                    Conversar con un especialista
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="pt-6 border-t border-black/[0.06]">
-              <h4 className="text-xs font-semibold text-[#86868b] uppercase tracking-wider mb-2.5">
-                Plataformas del grupo
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href="https://invoxai.aurentric.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-full bg-white hover:bg-black hover:text-white text-xs text-[#1d1d1f] border border-black/[0.06] transition-all shadow-xs"
-                >
-                  invoxai.aurentric.com ↗
-                </a>
-                <a
-                  href="https://microsystem.aurentric.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-full bg-white hover:bg-black hover:text-white text-xs text-[#1d1d1f] border border-black/[0.06] transition-all shadow-xs"
-                >
-                  microsystem.aurentric.com ↗
-                </a>
-              </div>
+            <div>
+              <span className="block text-xs text-[#86868b]">Contacto</span>
+              <a href="mailto:contacto@aurentric.com" className="font-medium text-[#1d1d1f] hover:text-[#0071e3]">contacto@aurentric.com</a>
             </div>
           </div>
 
-          {/* Right Form Column Apple Minimalist */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white p-8 sm:p-10 border border-black/[0.08] shadow-sm">
-              {submitted ? (
-                <div className="text-center py-12 space-y-4">
-                  <div className="w-14 h-14 bg-[#e3f9e5] text-[#15803d] rounded-full flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-[#1d1d1f]">¡Solicitud Recibida!</h3>
-                  <p className="text-[#6e6e73] text-sm max-w-md mx-auto">
-                    Gracias por tu interés en <strong>Aurentric Platforms</strong>. Un arquitecto de soluciones se pondrá en contacto contigo a la brevedad.
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-4 px-5 py-2 rounded-full bg-[#f5f5f7] text-[#1d1d1f] text-xs font-medium hover:bg-[#e8e8ed]"
-                  >
-                    Enviar otra consulta
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
-                    <label htmlFor="contact-website">Deja este campo vacío</label>
-                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
-                  </div>
-                  <h3 className="text-xl font-bold text-[#1d1d1f] font-['Space_Grotesk'] mb-6 tracking-tight">
-                    Solicitar Propuesta o Demostración
-                  </h3>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-medium text-[#1d1d1f] mb-1.5">Nombre y Apellido</label>
-                      <div className="relative">
-                        <User className="w-4 h-4 text-[#86868b] absolute left-3 top-3.5" />
-                        <input
-                          type="text"
-                          required
-                          value={formData.nombre}
-                          onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                          placeholder="Tu nombre"
-                          className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-sm focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 transition-all"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-[#1d1d1f] mb-1.5">Empresa u Organización</label>
-                      <div className="relative">
-                        <Building className="w-4 h-4 text-[#86868b] absolute left-3 top-3.5" />
-                        <input
-                          type="text"
-                          value={formData.empresa}
-                          onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
-                          placeholder="Nombre de tu empresa"
-                          className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-sm focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 transition-all"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-medium text-[#1d1d1f] mb-1.5">Correo Electrónico</label>
-                      <div className="relative">
-                        <Mail className="w-4 h-4 text-[#86868b] absolute left-3 top-3.5" />
-                        <input
-                          type="email"
-                          required
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="tu@empresa.com"
-                          className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-sm focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 transition-all"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-[#1d1d1f] mb-1.5">Teléfono / WhatsApp</label>
-                      <div className="relative">
-                        <Phone className="w-4 h-4 text-[#86868b] absolute left-3 top-3.5" />
-                        <input
-                          type="tel"
-                          required
-                          value={formData.telefono}
-                          onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-                          placeholder="+52 / +1 / +57..."
-                          className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-sm focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 transition-all"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-[#1d1d1f] mb-1.5">Solución de interés</label>
-                    <select
-                      value={formData.servicio}
-                      onChange={(e) => setFormData({ ...formData, servicio: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-sm focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 transition-all"
-                    >
-                      <option value="whatsapp-agent">Agente de IA para WhatsApp</option>
-                      <option value="voice-bot">Agente Telefónico de Voz (Voice Bot)</option>
-                      <option value="invox-ai">Información sobre Invox AI (Facturación & Gestión)</option>
-                      <option value="microsystem">Información sobre MicroSystem (Fintech & Créditos)</option>
-                      <option value="automation">Automatización de Procesos Empresariales</option>
-                      <option value="custom-dev">Desarrollo de Software o IA a Medida</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-[#1d1d1f] mb-1.5">Mensaje o necesidad</label>
-                    <textarea
-                      rows={3}
-                      value={formData.mensaje}
-                      onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
-                      placeholder="Breve descripción del proceso que deseas optimizar..."
-                      className="w-full p-3 rounded-xl bg-white border border-[#d2d2d7] text-[#1d1d1f] text-sm focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 transition-all"
-                    />
-                  </div>
-
-                  {submitError && (
-                    <p role="alert" className="text-sm text-red-600">{submitError}</p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full font-semibold text-white bg-[#1d1d1f] hover:bg-black transition-all text-sm mt-4 shadow-sm"
-                  >
-                    <span>{submitting ? 'Enviando…' : 'Enviar Solicitud'}</span>
-                    <Send className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              )}
+          <div className="border-t border-black/[0.06] pt-6">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#86868b]">Productos del ecosistema</h3>
+            <div className="flex flex-wrap gap-2">
+              <a href="https://invoxai.aurentric.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] bg-white px-3 py-1.5 text-xs text-[#1d1d1f] transition hover:bg-black hover:text-white">
+                Invox AI <ArrowUpRight className="h-3 w-3" />
+              </a>
+              <a href="https://microsystem.aurentric.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] bg-white px-3 py-1.5 text-xs text-[#1d1d1f] transition hover:bg-black hover:text-white">
+                MicroSystem <ArrowUpRight className="h-3 w-3" />
+              </a>
             </div>
           </div>
-
         </div>
 
+        <div className="lg:col-span-7">
+          <div className="rounded-3xl border border-black/[0.08] bg-white p-7 shadow-sm sm:p-10">
+            {submitted ? (
+              <div className="space-y-4 py-12 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#e3f9e5] text-[#15803d]">
+                  <CheckCircle2 className="h-7 w-7" />
+                </div>
+                <h3 className="text-2xl font-bold text-[#1d1d1f]">¡Propuesta recibida!</h3>
+                <p className="mx-auto max-w-md text-sm text-[#6e6e73]">
+                  Gracias por compartirla. Revisaremos la información y nos pondremos en contacto si vemos una oportunidad para construir juntos.
+                </p>
+                <button onClick={() => { setSubmitted(false); setFormData(initialForm) }} className="mt-4 rounded-full bg-[#f5f5f7] px-5 py-2 text-xs font-medium text-[#1d1d1f] hover:bg-[#e8e8ed]">
+                  Presentar otra idea
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor="contact-website">Deja este campo vacío</label>
+                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+                </div>
+                <div>
+                  <h3 className="font-['Space_Grotesk'] text-xl font-bold tracking-tight text-[#1d1d1f]">Presenta tu startup o idea</h3>
+                  <p className="mt-1 text-sm text-[#86868b]">Cuéntanos lo esencial para iniciar la conversación.</p>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
+                    Nombre del fundador
+                    <span className="relative mt-1.5 block">
+                      <User className="absolute left-3 top-3 h-4 w-4 text-[#86868b]" />
+                      <input required maxLength={120} value={formData.nombre} onChange={(event) => updateField('nombre', event.target.value)} placeholder="Tu nombre" className="w-full rounded-xl border border-[#d2d2d7] bg-white py-2.5 pl-9 pr-4 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20" />
+                    </span>
+                  </label>
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
+                    Nombre del proyecto
+                    <span className="relative mt-1.5 block">
+                      <Building2 className="absolute left-3 top-3 h-4 w-4 text-[#86868b]" />
+                      <input maxLength={160} value={formData.empresa} onChange={(event) => updateField('empresa', event.target.value)} placeholder="Startup o idea" className="w-full rounded-xl border border-[#d2d2d7] bg-white py-2.5 pl-9 pr-4 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20" />
+                    </span>
+                  </label>
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
+                    Correo electrónico
+                    <input type="email" required maxLength={254} value={formData.email} onChange={(event) => updateField('email', event.target.value)} placeholder="tu@empresa.com" className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-2.5 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20" />
+                  </label>
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
+                    Teléfono
+                    <span className="relative mt-1.5 block">
+                      <Phone className="absolute left-3 top-3 h-4 w-4 text-[#86868b]" />
+                      <input type="tel" required maxLength={40} value={formData.telefono} onChange={(event) => updateField('telefono', event.target.value)} placeholder="+57 / +52 / +1..." className="w-full rounded-xl border border-[#d2d2d7] bg-white py-2.5 pl-9 pr-4 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20" />
+                    </span>
+                  </label>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
+                    Etapa del proyecto
+                    <select required value={formData.etapa} onChange={(event) => updateField('etapa', event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-2.5 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20">
+                      <option value="idea">Idea</option>
+                      <option value="validacion">Validando el mercado</option>
+                      <option value="mvp">MVP o prototipo</option>
+                      <option value="lanzada">Startup lanzada</option>
+                    </select>
+                  </label>
+                  <label className="block text-xs font-medium text-[#1d1d1f]">
+                    ¿Qué buscas construir juntos?
+                    <select required value={formData.servicio} onChange={(event) => updateField('servicio', event.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-2.5 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20">
+                      <option value="capital-tecnologia">Capital y equipo tecnológico</option>
+                      <option value="validacion">Validar una oportunidad</option>
+                      <option value="mvp">Construir un MVP</option>
+                      <option value="crecimiento">Impulsar una startup existente</option>
+                      <option value="alianza">Explorar una alianza para co-crear</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label className="block text-xs font-medium text-[#1d1d1f]">
+                  Capital aproximado que buscas <span className="font-normal text-[#86868b]">(opcional)</span>
+                  <input maxLength={60} value={formData.monto} onChange={(event) => updateField('monto', event.target.value)} placeholder="Indica monto y moneda, si ya lo tienes definido" className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-2.5 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20" />
+                </label>
+
+                <label className="block text-xs font-medium text-[#1d1d1f]">
+                  Problema, mercado y avance actual
+                  <textarea required rows={4} maxLength={5000} value={formData.mensaje} onChange={(event) => updateField('mensaje', event.target.value)} placeholder="¿Qué problema resuelve? ¿Para quién? ¿Qué han validado y qué necesitan para avanzar?" className="mt-1.5 w-full rounded-xl border border-[#d2d2d7] bg-white p-3 text-sm focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20" />
+                </label>
+
+                {submitError && <p role="alert" className="text-sm text-red-600">{submitError}</p>}
+                <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1d1d1f] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-60">
+                  <span>{submitting ? 'Enviando propuesta…' : 'Enviar propuesta'}</span>
+                  <Send className="h-3.5 w-3.5" />
+                </button>
+                <p className="text-center text-[11px] leading-relaxed text-[#86868b]">Enviar la propuesta no garantiza inversión. Los términos se definen tras la evaluación y un acuerdo formal.</p>
+              </form>
+            )}
+          </div>
+        </div>
       </div>
     </section>
-  );
-};
+  )
+}

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { allowContactSubmission } from '@/lib/contact-rate-limit'
 
-const fields = ['nombre', 'email', 'telefono', 'empresa', 'servicio', 'mensaje'] as const
+const fields = ['nombre', 'email', 'telefono', 'empresa', 'servicio', 'etapa', 'monto', 'mensaje'] as const
 const recipient = 'cachagoaron@gmail.com'
 
 function escapeHtml(value: string) {
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true }, { status: 201 })
   }
   const values = Object.fromEntries(fields.map((field) => [field, data[field]]))
-  const required = ['nombre', 'email', 'telefono', 'servicio']
+  const required = ['nombre', 'email', 'telefono', 'servicio', 'etapa', 'mensaje']
 
   if (
     required.some((field) => typeof values[field as (typeof fields)[number]] !== 'string' || !(values[field as (typeof fields)[number]] as string).trim()) ||
@@ -59,7 +59,8 @@ export async function POST(request: Request) {
 
   if (
     normalized.nombre.length > 120 || normalized.email.length > 254 || normalized.telefono.length > 40 ||
-    normalized.empresa.length > 160 || normalized.servicio.length > 100 || normalized.mensaje.length > 5000
+    normalized.empresa.length > 160 || normalized.servicio.length > 100 || normalized.etapa.length > 40 ||
+    normalized.monto.length > 60 || normalized.mensaje.length > 5000
   ) {
     return NextResponse.json({ error: 'Uno o más campos exceden el largo permitido.' }, { status: 400 })
   }
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
   const from = process.env.RESEND_FROM_EMAIL
   if (!apiKey || !from) {
     return NextResponse.json(
-      { error: 'El formulario aún no está conectado. Intenta por correo o WhatsApp.' },
+      { error: 'El formulario no está disponible temporalmente. Escríbenos a contacto@aurentric.com.' },
       { status: 503 },
     )
   }
@@ -94,12 +95,14 @@ export async function POST(request: Request) {
       ['Nombre', normalized.nombre],
       ['Correo', normalized.email],
       ['Teléfono', normalized.telefono],
-      ['Empresa', normalized.empresa || 'No especificada'],
-      ['Servicio', normalized.servicio],
-      ['Mensaje', normalized.mensaje || 'Sin mensaje adicional'],
+      ['Proyecto o startup', normalized.empresa || 'Por definir'],
+      ['Etapa', normalized.etapa],
+      ['Interés', normalized.servicio],
+      ['Capital aproximado', normalized.monto || 'Por definir'],
+      ['Problema, mercado y avance', normalized.mensaje],
     ]
     const text = rows.map(([label, value]) => `${label}: ${value}`).join('\n')
-    const html = `<h2>Nueva solicitud desde aurentric.com</h2><dl>${rows.map(([label, value]) => `<dt><strong>${escapeHtml(label)}</strong></dt><dd>${escapeHtml(value).replace(/\n/g, '<br>')}</dd>`).join('')}</dl>`
+    const html = `<h2>Nueva propuesta de startup desde Aurentric Platforms</h2><dl>${rows.map(([label, value]) => `<dt><strong>${escapeHtml(label)}</strong></dt><dd>${escapeHtml(value).replace(/\n/g, '<br>')}</dd>`).join('')}</dl>`
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
@@ -107,7 +110,7 @@ export async function POST(request: Request) {
         from,
         to: [recipient],
         reply_to: normalized.email,
-        subject: 'Nueva solicitud de contacto en Aurentric',
+        subject: 'Nueva propuesta de startup en Aurentric Platforms',
         text,
         html,
       }),

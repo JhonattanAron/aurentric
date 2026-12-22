@@ -2,14 +2,13 @@
 
 import React from 'react';
 import { SERVICES_DATA } from '../data/content';
-import { MessageSquareCode, PhoneCall, Workflow, Cpu, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Coins, Code2, Handshake, CheckCircle2, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const iconMap: Record<string, React.ReactNode> = {
-  MessageSquareCode: <MessageSquareCode className="w-5 h-5 text-[#15803d]" />,
-  PhoneCall: <PhoneCall className="w-5 h-5 text-[#4f46e5]" />,
-  Workflow: <Workflow className="w-5 h-5 text-[#0071e3]" />,
-  Cpu: <Cpu className="w-5 h-5 text-[#1d1d1f]" />
+  Coins: <Coins className="w-5 h-5 text-[#15803d]" />,
+  Code2: <Code2 className="w-5 h-5 text-[#4f46e5]" />,
+  Handshake: <Handshake className="w-5 h-5 text-[#0071e3]" />,
 };
 
 export const ServicesSection: React.FC = () => {
@@ -20,13 +19,13 @@ export const ServicesSection: React.FC = () => {
         {/* Title & Tag Apple */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] border border-black/[0.05] text-[#1d1d1f] text-xs font-semibold uppercase tracking-wider">
-            Ingeniería de Software & IA
+            Venture building
           </div>
           <h2 className="mt-4 text-3xl sm:text-5xl font-bold text-[#1d1d1f] tracking-tight font-['Space_Grotesk']">
-            Servicios de Automatización & IA
+            Lo que aportamos a cada startup
           </h2>
           <p className="mt-4 text-[#86868b] text-base sm:text-lg leading-relaxed">
-            Especialistas en crear soluciones de software e inteligencia artificial a la medida que potencian las capacidades operativas de tu empresa.
+            Capital, criterio de producto y capacidad técnica para convertir una oportunidad validada en una empresa digital.
           </p>
         </div>
 
@@ -79,7 +78,7 @@ export const ServicesSection: React.FC = () => {
                   href="#contacto"
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0071e3] hover:underline"
                 >
-                  <span>Consultar por este servicio</span>
+                  <span>Explorar una alianza</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>

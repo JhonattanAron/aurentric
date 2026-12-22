@@ -4,9 +4,9 @@ import './globals.css'
 
 // oxlint-disable-next-line react/only-export-components
 export const metadata: Metadata = {
-  title: 'Aurentric Platforms | Inteligencia Artificial, Agentes & Automatización',
+  title: 'Aurentric Platforms | Venture Studio, Capital y Tecnología',
   description:
-    'Aurentric Platforms es la firma matriz desarrolladora de ecosistemas de Inteligencia Artificial, Agentes autónomos para WhatsApp y Voz, y plataformas SaaS empresariales.',
+    'Aurentric Platforms impulsa startups digitales con capital, desarrollo de producto y capacidad tecnológica, desde la validación hasta el lanzamiento.',
   icons: {
     icon: [{ url: '/favicon.png', type: 'image/png' }, { url: '/favicon.ico' }],
   },
